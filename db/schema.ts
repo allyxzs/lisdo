@@ -1,0 +1,3 @@
+import { integer, sqliteTable, text, index } from 'drizzle-orm/sqlite-core';
+export const categories = sqliteTable('categories', {id:text('id').primaryKey(),userId:text('user_id').notNull(),name:text('name').notNull(),color:text('color').notNull()},t=>[index('categories_owner').on(t.userId)]);
+export const tasks = sqliteTable('tasks',{id:text('id').primaryKey(),userId:text('user_id').notNull(),title:text('title').notNull(),notes:text('notes').notNull().default(''),categoryId:text('category_id').references(()=>categories.id,{onDelete:'set null'}),priority:text('priority').notNull().default('medium'),due:text('due'),done:integer('done',{mode:'boolean'}).notNull().default(false),createdAt:text('created_at').notNull()},t=>[index('tasks_owner').on(t.userId)]);
