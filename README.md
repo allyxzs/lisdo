@@ -10,8 +10,6 @@
 
 LisDo transforma planos em pequenos passos. Interface em português, responsiva, com uma identidade verde inspirada em crescimento e foco. A aplicação começa vazia: crie suas categorias e sua primeira tarefa.
 
-**Site:** https://lisdo-allyxzs.mattemodel.chatgpt.site
-
 ## Funcionalidades
 
 - Acesso direto, sem login: abra e comece a organizar.
@@ -74,7 +72,7 @@ node --experimental-strip-types --experimental-transform-types --test tests/task
 
 ## Publicação
 
-O manifesto `.openai/hosting.json` declara o projeto Sites e o binding D1 `DB`. O pipeline compila um Worker, aplica as migrações e publica a aplicação. O repositório contém o código; GitHub Pages, por ser estático, não executa esta API.
+A publicação compila um Worker, aplica as migrações do banco D1 e disponibiliza a aplicação. O repositório contém o código; GitHub Pages, por ser estático, não executa esta API.
 
 ## Escopo da versão inicial
 
@@ -82,4 +80,4 @@ Sem login e sem contas: um único espaço compartilhado de tarefas. Não inclui 
 
 ## Validação desta entrega
 
-Remoção do login/logout com ChatGPT e da identidade Sites: código, API, schema (migração `0001_remove_user_id`), testes de integração e este README atualizados. Verificação registrada no CHANGELOG.
+Acesso direto, sem login nem contas: código, API, schema (migração `0001_remove_user_id`), testes de integração e este README atualizados. Verificação registrada no CHANGELOG.
